@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FaceForge Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"
+    ></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Looksmaxxing Face Analyzer</p>
+          <h1>Break down a face photo across six custom criteria.</h1>
+          <p class="hero-text">
+            Upload a clear front-facing image and the app scores facial
+            symmetry, eye harmony, brow framing, jaw structure, feature width
+            balance, and vertical balance.
+          </p>
+        </div>
+        <div class="hero-note">
+          <p class="note-title">Heads up</p>
+          <p>
+            This is a single-photo estimate for style and grooming feedback. It
+            is not an objective measure of attractiveness, identity, or worth.
+          </p>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel uploader-panel">
+          <div class="section-heading">
+            <p class="section-kicker">Input</p>
+            <h2>Upload one face photo</h2>
+          </div>
+
+          <label class="upload-dropzone" id="uploadDropzone" for="photoInput">
+            <input id="photoInput" type="file" accept="image/*" />
+            <span class="upload-badge">Photo Upload</span>
+            <strong>Drop an image here or click to browse</strong>
+            <span>
+              Best results come from eye-level angles, neutral expression, and
+              even lighting.
+            </span>
+          </label>
+
+          <div class="status-box" id="statusBox">
+            Waiting for an image.
+          </div>
+
+          <div class="criteria-panel">
+            <div class="section-heading compact">
+              <p class="section-kicker">Scoring System</p>
+              <h3>The six criteria</h3>
+            </div>
+            <ul class="criteria-list">
+              <li><span>01</span> Symmetry</li>
+              <li><span>02</span> Eye harmony</li>
+              <li><span>03</span> Brow frame</li>
+              <li><span>04</span> Jawline structure</li>
+              <li><span>05</span> Feature width balance</li>
+              <li><span>06</span> Vertical balance</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="section-heading">
+            <p class="section-kicker">Preview</p>
+            <h2>Landmark overlay</h2>
+          </div>
+
+          <div class="preview-frame">
+            <canvas id="previewCanvas" aria-label="Face preview canvas"></canvas>
+            <div class="preview-empty" id="previewEmpty">
+              Upload a portrait photo to generate the analysis overlay.
+            </div>
+          </div>
+
+          <div class="preview-caption">
+            The overlay highlights the facial landmarks used for the score.
+          </div>
+        </section>
+      </main>
+
+      <section class="results-shell hidden" id="resultsShell">
+        <div class="results-header">
+          <div>
+            <p class="section-kicker">Results</p>
+            <h2>Your score breakdown</h2>
+          </div>
+          <div class="overall-card">
+            <div class="overall-ring" id="overallRing">
+              <div class="overall-ring-inner">
+                <span class="overall-label">Overall</span>
+                <strong id="overallScore">0</strong>
+              </div>
+            </div>
+            <p class="overall-verdict" id="overallVerdict">
+              Upload a photo to start.
+            </p>
+          </div>
+        </div>
+
+        <div class="score-grid" id="scoreGrid"></div>
+
+        <div class="tips-panel" id="tipsPanel">
+          <div class="section-heading compact">
+            <p class="section-kicker">Tips</p>
+            <h3>How to get a cleaner read</h3>
+          </div>
+          <ul id="tipsList" class="tips-list"></ul>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
